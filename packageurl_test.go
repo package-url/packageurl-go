@@ -755,6 +755,18 @@ func TestRoundtrip(t *testing.T) {
 					Qualifiers: packageurl.Qualifiers{}}},
 		},
 
+		{
+			name: "pypi name runs of '-', '_' and '.' are normalized to a single '-'",
+			expectation: purlExpectation{
+				input:     "pkg:pypi/Zope.Interface__Extra-._-Tools@1.0",
+				canonical: "pkg:pypi/zope-interface-extra-tools@1.0",
+				purl: packageurl.PackageURL{
+					Type:       packageurl.TypePyPi,
+					Name:       "zope-interface-extra-tools",
+					Version:    "1.0",
+					Qualifiers: packageurl.Qualifiers{}}},
+		},
+
 		// See https://github.com/package-url/purl-spec/discussions/814#discussioncomment-15837007
 		{
 			name: "interpret + character in qualifier as literal plus (not space)",

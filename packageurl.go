@@ -810,6 +810,10 @@ func typeAdjustNamespace(purlType, ns string) string {
 	return ns
 }
 
+// PyPI treats runs of '-', '_' and '.' in names as equivalent.
+// See https://packaging.python.org/en/latest/specifications/name-normalization/
+var pypiNameSeparators = regexp.MustCompile(`[-_.]+`)
+
 // Make any purl type-specific adjustments to the parsed name.
 // See https://github.com/package-url/purl-spec#known-purl-types
 func typeAdjustName(purlType, name string, qualifiers Qualifiers) string {
@@ -827,7 +831,7 @@ func typeAdjustName(purlType, name string, qualifiers Qualifiers) string {
 		TypeGolang:
 		return strings.ToLower(name)
 	case TypePyPi:
-		return strings.ToLower(strings.ReplaceAll(name, "_", "-"))
+		return strings.ToLower(pypiNameSeparators.ReplaceAllString(name, "-"))
 	case TypeMLFlow:
 		return adjustMlflowName(name, quals)
 	}
