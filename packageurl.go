@@ -91,6 +91,8 @@ const (
 	TypeHex = "hex"
 	// TypeHuggingface is pkg:huggingface purl.
 	TypeHuggingface = "huggingface"
+	// TypeLuaRocks is a pkg:luarocks purl.
+	TypeLuaRocks = "luarocks"
 	// TypeMaven is a pkg:maven purl.
 	TypeMaven = "maven"
 	// TypeMLflow is pkg:mlflow purl.
@@ -147,6 +149,7 @@ var KnownTypes = map[string]struct{}{
 	TypeHackage:         {},
 	TypeHex:             {},
 	TypeHuggingface:     {},
+	TypeLuaRocks:        {},
 	TypeMaven:           {},
 	TypeMLFlow:          {},
 	TypeNPM:             {},
@@ -806,6 +809,8 @@ func typeAdjustNamespace(purlType, ns string) string {
 		TypeRPM,
 		TypeQpkg:
 		return strings.ToLower(ns)
+	case TypeLuaRocks:
+		return toLowerASCII(ns)
 	}
 	return ns
 }
@@ -826,6 +831,8 @@ func typeAdjustName(purlType, name string, qualifiers Qualifiers) string {
 		TypeGithub,
 		TypeGolang:
 		return strings.ToLower(name)
+	case TypeLuaRocks:
+		return toLowerASCII(name)
 	case TypePyPi:
 		return strings.ToLower(strings.ReplaceAll(name, "_", "-"))
 	case TypeMLFlow:
