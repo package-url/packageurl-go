@@ -111,6 +111,8 @@ const (
 	TypeQpkg = "qpkg"
 	// TypeRPM is a pkg:rpm purl.
 	TypeRPM = "rpm"
+	// TypeSpack is a pkg:spack purl.
+	TypeSpack = "spack"
 	// TypeSWID is a pkg:swid purl.
 	TypeSWID = "swid"
 	// TypeSwift is a pkg:swift purl.
@@ -157,6 +159,7 @@ var KnownTypes = map[string]struct{}{
 	TypePyPi:            {},
 	TypeQpkg:            {},
 	TypeRPM:             {},
+	TypeSpack:           {},
 	TypeSWID:            {},
 	TypeSwift:           {},
 	TypeVcpkg:           {},
@@ -982,6 +985,10 @@ func validCustomRules(p PackageURL) error {
 		// The spec prohibits a namespace.
 		if p.Namespace != "" {
 			return errors.New("an otp purl must not have a namespace")
+		}
+	case TypeSpack:
+		if p.Namespace == "" {
+			return errors.New("a spack purl must have a namespace")
 		}
 	case TypeSwift:
 		if p.Namespace == "" {
