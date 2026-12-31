@@ -605,6 +605,14 @@ func TestNormalize(t *testing.T) {
 			Qualifiers: packageurl.Qualifiers{},
 		},
 	}, {
+		name: "spack namespace is required",
+		input: packageurl.PackageURL{
+			Type:    "spack",
+			Name:    "zlib",
+			Version: "1.3.2",
+		},
+		wantErr: true,
+	}, {
 		name: "known type version adjustments",
 		input: packageurl.PackageURL{
 			Type:    "huggingface",
@@ -681,6 +689,20 @@ func TestRoundtrip(t *testing.T) {
 					Name:       "go.opencensus.io",
 					Version:    "v0.20.1",
 					Qualifiers: packageurl.Qualifiers{}}},
+		},
+
+		{
+			name: "spack purl with daghash qualifier",
+			expectation: purlExpectation{
+				input:     "pkg:spack/builtin/zlib@1.3.2?daghash=u463uoum2lujbc2ug4fpbersp4jev2yl",
+				canonical: "pkg:spack/builtin/zlib@1.3.2?daghash=u463uoum2lujbc2ug4fpbersp4jev2yl",
+				purl: packageurl.PackageURL{
+					Type:      packageurl.TypeSpack,
+					Namespace: "builtin",
+					Name:      "zlib",
+					Version:   "1.3.2",
+					Qualifiers: packageurl.Qualifiers{
+						{Key: "daghash", Value: "u463uoum2lujbc2ug4fpbersp4jev2yl"}}}},
 		},
 
 		{
