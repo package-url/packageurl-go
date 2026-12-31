@@ -594,6 +594,14 @@ func TestNormalize(t *testing.T) {
 			Qualifiers: packageurl.Qualifiers{},
 		},
 	}, {
+		name: "nix namespace is required",
+		input: packageurl.PackageURL{
+			Type:    "nix",
+			Name:    "imlib2",
+			Version: "1.12.6",
+		},
+		wantErr: true,
+	}, {
 		name: "known type name adjustments",
 		input: packageurl.PackageURL{
 			Type: "alpm",
@@ -724,6 +732,21 @@ func TestRoundtrip(t *testing.T) {
 					Name:       "sdk-trace-node",
 					Version:    "2.2.0",
 					Qualifiers: packageurl.Qualifiers{}}},
+		},
+
+		{
+			name: "nix namespace is lowercased and name keeps its case",
+			expectation: purlExpectation{
+				input:     "pkg:nix/niXPkgs/haskellPackages._3d-graphics-examples@0.0.0.2?output=dev&commit=ea04e1fdd523987348c468e8cb53cc36c575d629",
+				canonical: "pkg:nix/nixpkgs/haskellPackages._3d-graphics-examples@0.0.0.2?commit=ea04e1fdd523987348c468e8cb53cc36c575d629&output=dev",
+				purl: packageurl.PackageURL{
+					Type:      packageurl.TypeNix,
+					Namespace: "nixpkgs",
+					Name:      "haskellPackages._3d-graphics-examples",
+					Version:   "0.0.0.2",
+					Qualifiers: packageurl.Qualifiers{
+						{Key: "commit", Value: "ea04e1fdd523987348c468e8cb53cc36c575d629"},
+						{Key: "output", Value: "dev"}}}},
 		},
 
 		{
