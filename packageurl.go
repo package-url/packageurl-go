@@ -95,6 +95,8 @@ const (
 	TypeMaven = "maven"
 	// TypeMLflow is pkg:mlflow purl.
 	TypeMLFlow = "mlflow"
+	// TypeNix is a pkg:nix purl.
+	TypeNix = "nix"
 	// TypeNPM is a pkg:npm purl.
 	TypeNPM = "npm"
 	// TypeNuget is a pkg:nuget purl.
@@ -149,6 +151,7 @@ var KnownTypes = map[string]struct{}{
 	TypeHuggingface:     {},
 	TypeMaven:           {},
 	TypeMLFlow:          {},
+	TypeNix:             {},
 	TypeNPM:             {},
 	TypeNuget:           {},
 	TypeOCI:             {},
@@ -197,7 +200,6 @@ const (
 	TypeMelpa       = "melpa"
 	TypeMeteor      = "meteor"
 	TypeNim         = "nim"
-	TypeNix         = "nix"
 	TypeOpam        = "opam"
 	TypeOpenwrt     = "openwrt"
 	TypeOsgi        = "osgi"
@@ -249,7 +251,6 @@ var CandidateTypes = map[string]struct{}{
 	TypeMelpa:       {},
 	TypeMeteor:      {},
 	TypeNim:         {},
-	TypeNix:         {},
 	TypeOpam:        {},
 	TypeOpenwrt:     {},
 	TypeOsgi:        {},
@@ -803,6 +804,7 @@ func typeAdjustNamespace(purlType, ns string) string {
 		TypeDebian,
 		TypeGithub,
 		TypeGolang,
+		TypeNix,
 		TypeRPM,
 		TypeQpkg:
 		return strings.ToLower(ns)
@@ -977,6 +979,10 @@ func validCustomRules(p PackageURL) error {
 		// The spec requires the presence of a uuid qualifier.
 		if _, ok := p.Qualifiers.Map()["uuid"]; !ok {
 			return errors.New("a julia purl must have a uuid qualifier")
+		}
+	case TypeNix:
+		if p.Namespace == "" {
+			return errors.New("a nix purl must have a namespace")
 		}
 	case TypeOTP:
 		// The spec prohibits a namespace.
